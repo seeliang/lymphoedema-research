@@ -19,5 +19,19 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42294341/",
     "reason": "Treatment rankings should not be interpreted for patients until risk of bias, network connectivity, heterogeneity and certainty are assessed.",
     "revisitWhen": "Reassess after a human reviewer completes the network meta-analysis appraisal."
+  },
+  {
+    "id": "PMID 43055979",
+    "title": "Added effects of manual lymphatic drainage and intermittent pneumatic compression on compression-based care for established upper-limb breast-cancer-related lymphedema: a systematic review and component network meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43055979/",
+    "reason": "Component network meta-analysis comparisons of add-on therapies need full-text review of risk of bias, component assumptions, heterogeneity, and certainty before patient-facing summary.",
+    "revisitWhen": "Reassess after a human reviewer completes full-text appraisal of the component network meta-analysis."
+  },
+  {
+    "id": "PMID 43069347",
+    "title": "Preventive effect of compression on breast cancer-related lymphedema after docetaxel chemotherapy: a randomized controlled trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43069347/",
+    "reason": "A randomised prevention trial for compression after docetaxel chemotherapy is relevant, but sample size, adherence, harms, follow-up, and funding require full-text review first.",
+    "revisitWhen": "Reassess after a human reviewer checks the full publication and risk of bias."
   }
 ]

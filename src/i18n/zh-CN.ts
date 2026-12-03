@@ -474,6 +474,37 @@ zhCNEditionTranslations["2026.08.5"] = {
   },
 }
 
+zhCNEditionTranslations["2026.12.0"] = {
+  ...structuredClone(zhCNEditionTranslations["2026.08.5"]),
+  translationStatus: "ai-assisted",
+  translationRevision: 1,
+  translatedOn: "2026-12-04",
+  languageReview: {
+    status: "not-reviewed",
+  },
+  changes: [
+    "完成 2026 年 12 月的 PubMed 与 ClinicalTrials.gov 例行检索。已收录研究没有撤稿提醒，5 项已核对原始来源的研究摘要保持不变。",
+    "将正在追踪的试验核对日期更新至 2026 年 12 月 4 日，记录 LYMPH 试验（NCT05890677）在 2026 年 10 月 22 日的注册更新；该试验仍在招募，尚未公布结果。",
+    "更新儿童和青少年部分的待审查计数，本次检索发现 8 篇论文候选资料和 1 条试验注册记录，并将 2 篇 2026 年 12 月新发现的研究（PMID 43055979 和 PMID 43069347）列入暂缓处理的证据。",
+  ],
+  childrenSection: {
+    summary: "最近一次检索覆盖了过去 45 天，找到 8 篇涉及儿童或青少年的论文候选资料，以及 1 条近期更新的试验注册记录。这些资料还没有逐篇核对原始来源，因此暂时没有放进面向患者的证据摘要。",
+  },
+  deferredCandidates: {
+    ...structuredClone(zhCNEditionTranslations["2026.08.5"].deferredCandidates ?? {}),
+    "PMID 43055979": {
+      title: "在加压护理基础上加用手法淋巴引流或间歇气动加压，对已发生的乳腺癌相关上肢淋巴水肿是否有额外帮助：系统综述与多方法拆分比较",
+      reason: "这项综述同时拆开比较多种辅助护理方法的效果。在向患者介绍结论前，需要先读全文，确认研究是否有偏差、拆分比较的假设是否合理、各研究结果差异多大，以及证据有多可靠。",
+      revisitWhen: "等人工读完论文全文并完成质量核对后，再评估是否纳入。",
+    },
+    "PMID 43069347": {
+      title: "多西他赛化疗后使用加压护理，能否预防乳腺癌相关淋巴水肿：随机对照试验",
+      reason: "这项随机试验与预防淋巴水肿直接相关，但在纳入患者摘要前，需要先核对全文中的参加人数、患者坚持使用的情况、可能的不良影响、随访时间和研究经费。",
+      revisitWhen: "等人工核对论文全文和研究偏差风险后，再评估是否纳入。",
+    },
+  },
+}
+
 export function hasZhCNTranslation(version: string): boolean {
   return version in zhCNEditionTranslations
 }

@@ -22,15 +22,15 @@ type PublicReportEdition = {
 }
 
 describe("public edition structure", () => {
-  it("promotes evidence-first edition 2026.08.5 while retaining the children empty state", () => {
+  it("promotes monthly edition 2026.12.0 while retaining the children empty state", () => {
     const current = editions.find((edition) => edition.status === "current") as PublicReportEdition | undefined
 
-    expect(current?.version).toBe("2026.08.5")
+    expect(current?.version).toBe("2026.12.0")
     expect(current?.schemaVersion).toBe(5)
-    expect(current?.childrenSection).toMatchObject({ publicationCandidates: 5, trialRecords: 3 })
+    expect(current?.childrenSection).toMatchObject({ publicationCandidates: 8, trialRecords: 1 })
     expect(current?.childrenSection?.summary).toContain("None has completed")
-    expect(current?.deferredCandidates).toHaveLength(3)
-    expect(editions.find((edition) => edition.version === "2026.08.4")?.status).toBe("superseded")
+    expect(current?.deferredCandidates).toHaveLength(5)
+    expect(editions.find((edition) => edition.version === "2026.08.5")?.status).toBe("superseded")
   })
 
   it("requires matching Chinese copy for every new public section", () => {
@@ -47,7 +47,7 @@ describe("public edition structure", () => {
   it("publishes edition 2026.08.5 with a transparent non-review status", () => {
     const edition = editions.find((entry) => entry.version === "2026.08.5")
 
-    expect(edition?.status).toBe("current")
+    expect(edition?.status).toBe("superseded")
     expect(edition?.schemaVersion).toBe(5)
     expect(edition?.title).toBe("Lymphoedema research: what works and what is still uncertain")
     expect(edition?.evidenceOverview?.items).toHaveLength(3)
@@ -74,5 +74,36 @@ describe("public edition structure", () => {
       "evidence-strength",
     ])
     expect(translation.sectionContexts?.medicines.intro).toContain("目前没有哪种药物被确立为常规治疗")
+  })
+
+  it("publishes monthly edition 2026.12.0 with updated trial checks, child counts, and deferred candidates", () => {
+    const edition = editions.find((entry) => entry.version === "2026.12.0")
+    const translation = zhCNEditionTranslations["2026.12.0"]
+
+    expect(edition?.status).toBe("current")
+    expect(edition?.reviewedOn).toBe("2026-12-04")
+    expect(edition?.nextReviewDue).toBe("2027-01-01")
+    expect(edition?.clinicalReview).toMatchObject({ status: "not-reviewed" })
+    expect(edition?.trials.map((trial) => [trial.nctId, trial.checkedOn, trial.lastUpdated])).toEqual([
+      ["NCT05890677", "2026-12-04", "2026-10-22"],
+      ["NCT07012642", "2026-12-04", "2025-06-10"],
+    ])
+    expect(edition?.deferredCandidates?.map((item) => item.id)).toEqual([
+      "PMID 40081785",
+      "PMID 41886031",
+      "PMID 42294341",
+      "PMID 43055979",
+      "PMID 43069347",
+    ])
+    expect(translation.translationStatus).toBe("ai-assisted")
+    expect(translation.translationRevision).toBe(1)
+    expect(translation.languageReview).toEqual({ status: "not-reviewed" })
+    expect(Object.keys(translation.deferredCandidates ?? {})).toEqual([
+      "PMID 40081785",
+      "PMID 41886031",
+      "PMID 42294341",
+      "PMID 43055979",
+      "PMID 43069347",
+    ])
   })
 })

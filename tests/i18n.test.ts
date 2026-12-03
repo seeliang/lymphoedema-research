@@ -114,4 +114,30 @@ describe("Simplified Chinese translation coverage", () => {
     expect(zhCNUI.disclaimer.responsibilityBody).toContain("不能排除的权利或责任")
     expect(zhCNUI.disclaimer.responsibilityBody).not.toContain("免除全部责任")
   })
+
+  it("carries forward patient-facing Chinese readability and Milroy explanation in 2026.12.0", () => {
+    const translation = zhCNEditionTranslations["2026.12.0"]
+    const chineseCopy = JSON.stringify(translation)
+
+    expect(translation.translationStatus).toBe("ai-assisted")
+    expect(translation.translationRevision).toBe(1)
+    expect(translation.translatedOn).toBe("2026-12-04")
+    expect(translation.evidence["primary-biology"].population).toContain("遗传性淋巴水肿")
+    for (const banned of [
+      "非劣效性",
+      "前瞻性单组",
+      "伞状综述",
+      "异质性",
+      "开放标签",
+      "单组干预",
+      "证据网络连通性",
+      "伞状",
+      "网状荟萃",
+      "前瞻性监测",
+      "血管通透性",
+      "淋巴信号",
+    ]) {
+      expect(chineseCopy).not.toContain(banned)
+    }
+  })
 })
